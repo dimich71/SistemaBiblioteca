@@ -124,29 +124,34 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\CRUD.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CRUD.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CRUD.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CRUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CRUD.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CRUD.edmx</DependentUpon>
+    </Compile>
     <Compile Include="Models\Libros.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>CRUD.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\Model1.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Model1.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Model1.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Model1.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Model1.edmx</DependentUpon>
-    </Compile>
-    <Compile Include="Models\TableViewModels\BibliotecaContext.cs" />
-    <Compile Include="Models\TableViewModels\Libro.cs" />
-    <Compile Include="Models\TableViewModels\Usuario.cs" />
+    <Compile Include="Models\TableViewModels\AgregarLibro.cs" />
+    <Compile Include="Models\TableViewModels\AgregarUsuario.cs" />
+    <Compile Include="Models\TableViewModels\EliminarLibro.cs" />
+    <Compile Include="Models\TableViewModels\EliminarUsuario.cs" />
+    <Compile Include="Models\TableViewModels\ListarLibros.cs" />
+    <Compile Include="Models\TableViewModels\ListarUsuarios.cs" />
+    <Compile Include="Models\TableViewModels\ModificarLibro.cs" />
+    <Compile Include="Models\TableViewModels\ModificarUsuario.cs" />
     <Compile Include="Models\Usuarios.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>CRUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -170,22 +175,15 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
-    <Content Include="Models\Model1.Context.tt">
+    <Content Include="Models\CRUD.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>Model1.edmx</DependentUpon>
-      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+      <DependentUpon>CRUD.edmx</DependentUpon>
+      <LastGenOutput>CRUD.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="Models\Model1.tt">
+    <Content Include="Models\CRUD.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>Model1.edmx</DependentUpon>
-      <LastGenOutput>Model1.cs</LastGenOutput>
-    </Content>
-    <EntityDeploy Include="Models\Model1.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
-    </EntityDeploy>
-    <Content Include="Models\Model1.edmx.diagram">
-      <DependentUpon>Model1.edmx</DependentUpon>
+      <DependentUpon>CRUD.edmx</DependentUpon>
+      <LastGenOutput>CRUD.cs</LastGenOutput>
     </Content>
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
@@ -193,6 +191,13 @@
     <Content Include="Scripts\bootstrap.esm.min.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
+    <EntityDeploy Include="Models\CRUD.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>CRUD.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\CRUD.edmx.diagram">
+      <DependentUpon>CRUD.edmx</DependentUpon>
+    </Content>
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />

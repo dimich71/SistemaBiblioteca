@@ -33,16 +33,7 @@ namespace SistemaBiblioteca.Controllers
             return View();
         }
 
-        public ActionResult Colecciones()
-        {
-            using (var db = new BibliotecaContext())
-            {
-                var libros = db.Libros.ToList();
-                return View(libros);
-            }
-        }
-
-        public ActionResult AgregarLibro()
+          public ActionResult AgregarLibro()
         {
             return View();
         }

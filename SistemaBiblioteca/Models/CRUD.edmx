@@ -58,7 +58,7 @@
           <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="Activo" Type="Boolean" Nullable="false" />
         </EntityType>
-        <EntityContainer Name="SistemaBibliotecaEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Libros" EntityType="Self.Libros" />
           <EntitySet Name="Usuarios" EntityType="Self.Usuarios" />
         </EntityContainer>
@@ -67,7 +67,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="SistemaBibliotecaModelStoreContainer" CdmEntityContainer="SistemaBibliotecaEntities">
+        <EntityContainerMapping StorageEntityContainer="SistemaBibliotecaModelStoreContainer" CdmEntityContainer="Entities">
           <EntitySetMapping Name="Libros">
             <EntityTypeMapping TypeName="SistemaBibliotecaModel.Libros">
               <MappingFragment StoreEntitySet="Libros">

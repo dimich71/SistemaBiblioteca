@@ -13,10 +13,10 @@ namespace SistemaBiblioteca.Models
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class SistemaBibliotecaEntities : DbContext
+    public partial class Entities : DbContext
     {
-        public SistemaBibliotecaEntities()
-            : base("name=SistemaBibliotecaEntities")
+        public Entities()
+            : base("name=Entities")
         {
         }
     
