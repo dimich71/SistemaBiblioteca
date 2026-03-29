@@ -1,0 +1,104 @@
+﻿@{
+    ViewBag.Title = "Contact";
+}
+<main class="">
+    @{
+        ViewBag.Title = "Contacto";
+    }
+
+    <div class="">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <div class="text-center mb-5">
+                    <h1 class="fw-bold text-primary">Contáctanos</h1>
+                    <p class="text-muted fs-5">
+                        Estamos para ayudarte con tus consultas, préstamos virtuales y soporte de acceso a la biblioteca.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- Información de contacto -->
+                    <div class="col-md-5">
+                        <div class="card border-0 shadow-sm h-100 rounded-4">
+                            <div class="card-body p-4">
+                                <h3 class="fw-bold text-primary mb-4">Información de contacto</h3>
+
+                                <div class="mb-4">
+                                    <h5 class="fw-semibold mb-1">Biblioteca Virtual Central</h5>
+                                    <p class="text-muted mb-0">
+                                        Avenida del Conocimiento, Edificio Aurora, San José, Costa Rica
+                                    </p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h6 class="fw-semibold mb-1">Teléfono</h6>
+                                    <p class="text-muted mb-0">+506 2245-7800</p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h6 class="fw-semibold mb-1">Correo electrónico</h6>
+                                    <p class="text-muted mb-0">contacto@bibliotecavirtual.cr</p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h6 class="fw-semibold mb-1">Horario de atención</h6>
+                                    <p class="text-muted mb-0">Lunes a viernes: 8:00 a.m. - 6:00 p.m.</p>
+                                    <p class="text-muted mb-0">Sábados: 9:00 a.m. - 1:00 p.m.</p>
+                                </div>
+
+                                <div>
+                                    <h6 class="fw-semibold mb-1">Soporte técnico</h6>
+                                    <p class="text-muted mb-0">
+                                        Para problemas de acceso, recuperación de contraseña o descarga de libros digitales.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario -->
+                    <div class="col-md-7">
+                        <div class="card border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4">
+                                <h3 class="fw-bold text-primary mb-4">Envíanos un mensaje</h3>
+
+                                @using (Html.BeginForm("Contacto", "Home", FormMethod.Post))
+                                {
+                                    <div class="mb-3">
+                                        <label class="form-label">Nombre completo</label>
+                                        <input type="text" name="Nombre" class="form-control form-control-lg" placeholder="Ingresa tu nombre completo" />
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Correo electrónico</label>
+                                        <input type="email" name="Correo" class="form-control form-control-lg" placeholder="Ingresa tu correo electrónico" />
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Asunto</label>
+                                        <input type="text" name="Asunto" class="form-control form-control-lg" placeholder="Escribe el asunto" />
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label">Mensaje</label>
+                                        <textarea name="Mensaje" rows="5" class="form-control" placeholder="Escribe tu mensaje"></textarea>
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                            Enviar mensaje
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>

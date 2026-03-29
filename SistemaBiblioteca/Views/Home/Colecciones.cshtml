@@ -1,0 +1,95 @@
+﻿@{
+    ViewBag.Title = "Colecciones";
+}
+<main>
+    @model IEnumerable<SistemaBiblioteca.Models.TableViewModels.Libro>
+
+    @{
+        ViewBag.Title = "Libros";
+    }
+
+    <div class="container mt-5">
+
+        <h1 class="fw-bold text-primary mb-4">
+            Biblioteca Virtual
+        </h1>
+
+        <!-- Buscador -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Buscar libro por título o autor..." />
+            </div>
+            <div class="col-md-6 text-end">
+                <a href="@Url.Action("AgregarLibro", "Home")" class="btn btn-success">
+                    Agregar Libro
+                </a>
+            </div>
+        </div>
+
+        <!-- Tabla de libros -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>Año</th>
+                        <th>Género</th>
+                        <th>Archivo</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var libro in Model)
+                    {
+                        <tr>
+                            <td>@libro.Titulo</td>
+                            <td>@libro.Autor</td>
+                            <td>@libro.Anio</td>
+                            <td>@libro.Genero</td>
+
+                            <td>
+                                @if (!string.IsNullOrEmpty(libro.RutaArchivo))
+                                {
+                                    <a href="@Url.Content(libro.RutaArchivo)" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        Ver / Descargar
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No disponible</span>
+                                }
+                            </td>
+
+                            <td class="text-center">
+                                <a href="@Url.Action("Edit", "Libros", new { id = libro.LibroID })"
+                                   class="btn btn-sm btn-warning">
+                                    Editar
+                                </a>
+
+                                <a href="@Url.Action("Details", "Libros", new { id = libro.LibroID })"
+                                   class="btn btn-sm btn-info text-white">
+                                    Ver
+                                </a>
+
+                                <a href="@Url.Action("Delete", "Libros", new { id = libro.LibroID })"
+                                   class="btn btn-sm btn-danger">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+@if (TempData["ExitoLibro"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["ExitoLibro"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}

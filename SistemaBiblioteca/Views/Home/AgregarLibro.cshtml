@@ -1,0 +1,128 @@
+﻿@model SistemaBiblioteca.Models.TableViewModels.Libro
+@{
+    ViewBag.Title = "Agregar libro";
+}
+
+
+<main>
+
+    <div class="container mt-5">
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+
+                        <h2 class="fw-bold text-primary mb-4">
+                            Agregar un nuevo libro
+                        </h2>
+
+                        @using (Html.BeginForm("Create", "Libros", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                        {
+                            <!-- Título -->
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Titulo, new { @class = "form-label" })
+                                @Html.TextBoxFor(m => m.Titulo, new { @class = "form-control form-control-lg" })
+                                @Html.ValidationMessageFor(m => m.Titulo, "", new { @class = "text-danger" })
+                            </div>
+
+                            <!-- Autor -->
+                            <div class="mb-3">
+                                @Html.LabelFor(m => m.Autor, new { @class = "form-label" })
+                                @Html.TextBoxFor(m => m.Autor, new { @class = "form-control form-control-lg" })
+                                @Html.ValidationMessageFor(m => m.Autor, "", new { @class = "text-danger" })
+                            </div>
+
+                            <!-- Año y Género -->
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    @Html.LabelFor(m => m.Anio, new { @class = "form-label" })
+                                    @Html.TextBoxFor(m => m.Anio, new { @class = "form-control form-control-lg", type = "number" })
+                                    @Html.ValidationMessageFor(m => m.Anio, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    @Html.LabelFor(m => m.Genero, new { @class = "form-label" })
+                                    @Html.TextBoxFor(m => m.Genero, new { @class = "form-control form-control-lg" })
+                                    @Html.ValidationMessageFor(m => m.Genero, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <!-- Archivo PDF personalizado -->
+                            <div class="mb-4">
+                                <label class="form-label">Archivo (PDF)</label>
+
+                                <div class="input-group">
+                                    <input type="file" id="archivo" name="Archivo" class="form-control" hidden />
+
+                                    <button type="button" class="btn btn-outline-primary"
+                                            onclick="document.getElementById('archivo').click()">
+                                        Seleccionar archivo
+                                    </button>
+
+                                    <span class="form-control" id="textoArchivo">
+                                        Ningún archivo seleccionado
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Botones -->
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+
+                                <a href="@Url.Action("Index", "Libros")"
+                                   class="btn btn-outline-secondary px-4">
+                                    Volver
+                                </a>
+
+                                <button type="submit"
+                                        class="btn btn-primary px-5 shadow-sm">
+                                    Guardar
+                                </button>
+
+                            </div>
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</main>
+
+@if (TempData["ErrorLibro"] != null)
+{
+    <div class="modal fade" id="modalErrorLibro" tabindex="-1" aria-labelledby="modalErrorLibroLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="modalErrorLibroLabel">Error</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    @TempData["ErrorLibro"]
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function () {
+            var modal = new bootstrap.Modal(document.getElementById('modalErrorLibro'));
+            modal.show();
+        });
+    </script>
+}
+
+
+<script>
+    document.getElementById("archivo").addEventListener("change", function () {
+        const nombre = this.files.length > 0 ? this.files[0].name : "Ningún archivo seleccionado";
+        document.getElementById("textoArchivo").textContent = nombre;
+    });
+</script>
