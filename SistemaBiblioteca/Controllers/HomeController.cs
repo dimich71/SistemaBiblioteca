@@ -37,5 +37,10 @@ namespace SistemaBiblioteca.Controllers
         {
             return View();
         }
+
+        public ActionResult Colecciones()
+        {
+            return View();
+        }
     }
 }

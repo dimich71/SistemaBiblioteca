@@ -1,0 +1,138 @@
+@model List<SistemaBiblioteca.Models.TableViewModels.ListarLibros>
+
+@{
+    ViewBag.Title = "Listar Libros";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Libros</h2>
+
+<div class="row">
+    <div class="col-md-12">
+        <input type="button"
+               class="btn btn-success btn-lg"
+               onclick="document.location.href = '@Url.Content("~/Libros/AgregarLibro")'"
+               value="Nuevo Libro" />
+    </div>
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-12">
+        <p>Total de libros: <strong>@ViewBag.TotalRecords</strong> | Página <strong>@ViewBag.PageNumber</strong> de <strong>@ViewBag.TotalPages</strong></p>
+    </div>
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-12">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Año</th>
+                    <th>Género</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var fila in Model)
+                {
+                    <tr>
+                        <td>@fila.LibroID</td>
+                        <td>@fila.Titulo</td>
+                        <td>@fila.Autor</td>
+                        <td>@fila.Anio</td>
+                        <td>@fila.Genero</td>
+
+                        <td>
+                            <input type="button"
+                                   value="Consultar"
+                                   class="btn btn-info btn-sm"
+                                   onclick="document.location.href = '@Url.Content("~/Libros/ConsultarLibro/" + fila.LibroID)'" />
+
+                            <input type="button"
+                                   value="Editar"
+                                   class="btn btn-warning btn-sm"
+                                   onclick="document.location.href = '@Url.Content("~/Libros/EditarLibro/" + fila.LibroID)'" />
+
+                            <input type="button"
+                                   value="Eliminar"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="if(confirm('¿Está seguro de que desea eliminar este libro?')) { document.location.href = '@Url.Content("~/Libros/EliminarLibro/" + fila.LibroID)'; }" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-12">
+        <nav aria-label="Paginación">
+            <ul class="pagination">
+                @if (ViewBag.PageNumber > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("ListarLibros", new { pagina = 1 })">Primera</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("ListarLibros", new { pagina = ViewBag.PageNumber - 1 })">Anterior</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">Primera</span>
+                    </li>
+                    <li class="page-item disabled">
+                        <span class="page-link">Anterior</span>
+                    </li>
+                }
+
+                @for (int i = Math.Max(1, ViewBag.PageNumber - 2); i <= Math.Min(ViewBag.TotalPages, ViewBag.PageNumber + 2); i++)
+                {
+                    if (i == ViewBag.PageNumber)
+                    {
+                        <li class="page-item active">
+                            <span class="page-link">@i</span>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="@Url.Action("ListarLibros", new { pagina = i })">@i</a>
+                        </li>
+                    }
+                }
+
+                @if (ViewBag.PageNumber < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("ListarLibros", new { pagina = ViewBag.PageNumber + 1 })">Siguiente</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("ListarLibros", new { pagina = ViewBag.TotalPages })">Última</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">Siguiente</span>
+                    </li>
+                    <li class="page-item disabled">
+                        <span class="page-link">Última</span>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+</div>

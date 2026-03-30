@@ -1,0 +1,66 @@
+@model SistemaBiblioteca.Models.TableViewModels.EditarUsuario
+
+@{
+    ViewBag.Title = "Editar Usuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Editar Usuario</h2>
+
+@using (Html.BeginForm("EditarUsuario", "Usuarios", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.HiddenFor(model => model.UsuarioID)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NombreUsuario, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.NombreUsuario, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NombreUsuario, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Contrasena, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.PasswordFor(model => model.Contrasena, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Contrasena, "", new { @class = "text-danger" })
+                <small class="form-text text-muted">Mínimo 4 caracteres</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ConfirmarContrasena, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.PasswordFor(model => model.ConfirmarContrasena, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ConfirmarContrasena, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <div class="form-check">
+                    @Html.CheckBoxFor(model => model.Activo, htmlAttributes: new { @class = "form-check-input" })
+                    <label class="form-check-label">Activo</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Guardar Cambios" class="btn btn-primary" />
+                <input type="button" value="Cambiar Contraseña" class="btn btn-warning" onclick="document.location.href = '@Url.Action("CambiarContrasena", "Usuarios", new { id = Model.UsuarioID })'" />
+                <input type="button" value="Volver a Usuarios" class="btn btn-info" onclick="document.location.href = '@Url.Action("ListarUsuarios", "Usuarios")'" />
+            </div>
+        </div>
+
+        @if (ViewBag.ValorMensaje != null)
+        {
+            <div class="alert @(ViewBag.ValorMensaje == 1 ? "alert-success" : "alert-danger")" role="alert">
+                @ViewBag.MensajeProceso
+            </div>
+        }
+    </div>
+}

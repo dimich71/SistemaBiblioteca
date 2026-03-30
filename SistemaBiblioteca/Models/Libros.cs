@@ -19,7 +19,7 @@ namespace SistemaBiblioteca.Models
         public string Autor { get; set; }
         public int Anio { get; set; }
         public string Genero { get; set; }
-        public string RutaArchivo { get; set; }
         public System.DateTime FechaRegistro { get; set; }
+        public byte[] Contenido { get; set; }
     }
 }

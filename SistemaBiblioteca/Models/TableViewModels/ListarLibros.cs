@@ -13,7 +13,6 @@ namespace SistemaBiblioteca.Models.TableViewModels
         public string Autor { get; set; }
         public int Anio { get; set; }
         public string Genero { get; set; }
-        public string RutaArchivo { get; set; }
         public DateTime FechaRegistro { get; set; }
     }
 }

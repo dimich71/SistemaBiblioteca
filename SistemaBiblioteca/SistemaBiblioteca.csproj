@@ -118,12 +118,14 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AuthenticationController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\LibrosController.cs" />
     <Compile Include="Controllers\UsuariosController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\PasswordHelper.cs" />
     <Compile Include="Models\CRUD.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -144,6 +146,8 @@
     </Compile>
     <Compile Include="Models\TableViewModels\AgregarLibro.cs" />
     <Compile Include="Models\TableViewModels\AgregarUsuario.cs" />
+    <Compile Include="Models\TableViewModels\CambiarContrasena.cs" />
+    <Compile Include="Models\TableViewModels\EditarUsuario.cs" />
     <Compile Include="Models\TableViewModels\EliminarLibro.cs" />
     <Compile Include="Models\TableViewModels\EliminarUsuario.cs" />
     <Compile Include="Models\TableViewModels\ListarLibros.cs" />
@@ -198,6 +202,7 @@
     <Content Include="Models\CRUD.edmx.diagram">
       <DependentUpon>CRUD.edmx</DependentUpon>
     </Content>
+    <Content Include="Archivos\Unica mirando al mar.pdf" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -223,10 +228,16 @@
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
-    <Content Include="Views\Home\Registro.cshtml" />
-    <Content Include="Views\Home\Colecciones.cshtml" />
-    <Content Include="Views\Home\AgregarLibro.cshtml" />
-    <Content Include="Views\Home\AgregarUsuario.cshtml" />
+    <Content Include="Views\Libros\ListarLibros.cshtml" />
+    <Content Include="Views\Libros\EditarLibro.cshtml" />
+    <Content Include="Views\Libros\ConsultarLibro.cshtml" />
+    <Content Include="Views\Libros\AgregarLibro.cshtml" />
+    <Content Include="Views\Usuarios\ListarUsuarios.cshtml" />
+    <Content Include="Views\Usuarios\AgregarUsuario.cshtml" />
+    <Content Include="Views\Usuarios\EditarUsuario.cshtml" />
+    <Content Include="Views\Usuarios\ConsultarUsuario.cshtml" />
+    <Content Include="Views\Usuarios\CambiarContrasena.cshtml" />
+    <Content Include="Views\Authentication\Login.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

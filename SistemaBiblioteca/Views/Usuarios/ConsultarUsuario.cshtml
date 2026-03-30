@@ -1,0 +1,60 @@
+@model SistemaBiblioteca.Models.TableViewModels.ListarUsuarios
+
+@{
+    ViewBag.Title = "Consultar Usuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Detalles del Usuario</h2>
+
+<div class="form-horizontal">
+    <div class="form-group">
+        <label class="control-label col-md-2">ID</label>
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.UsuarioID</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-md-2">Nombre de Usuario</label>
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.NombreUsuario</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-md-2">Fecha Creación</label>
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm:ss")</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-md-2">Estado</label>
+        <div class="col-md-10">
+            <p class="form-control-static">
+                @if (Model.Activo)
+                {
+                    <span class="badge badge-success">Activo</span>
+                }
+                else
+                {
+                    <span class="badge badge-danger">Inactivo</span>
+                }
+            </p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="button"
+                   value="Editar"
+                   class="btn btn-warning"
+                   onclick="document.location.href = '@Url.Action("EditarUsuario", "Usuarios", new { id = Model.UsuarioID })'" />
+            <input type="button"
+                   value="Volver a Usuarios"
+                   class="btn btn-info"
+                   onclick="document.location.href = '@Url.Action("ListarUsuarios", "Usuarios")'" />
+        </div>
+    </div>
+</div>

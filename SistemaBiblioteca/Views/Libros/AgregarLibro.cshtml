@@ -1,0 +1,69 @@
+@model SistemaBiblioteca.Models.TableViewModels.AgregarLibro
+
+@{
+    ViewBag.Title = "Agregar Libro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Agregar Nuevo Libro</h2>
+
+@using (Html.BeginForm("AgregarLibro", "Libros", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Titulo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Titulo, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Autor, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Autor, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Autor, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Anio, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Anio, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Anio, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Genero, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Genero, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Genero, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Archivo PDF</label>
+            <div class="col-md-10">
+                <input type="file" name="ArchivoLibro" id="ArchivoLibro" accept=".pdf" class="form-control" required />
+                <small class="form-text text-muted">Selecciona un archivo PDF (máximo 10MB)</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+                <input type="button" value="Volver a Libros" class="btn btn-secondary" onclick="document.location.href = '@Url.Content("~/Libros/ListarLibros")'" />
+            </div>
+        </div>
+
+        @if (ViewBag.ValorMensaje != null)
+        {
+            <div class="alert @(ViewBag.ValorMensaje == 1 ? "alert-success" : "alert-danger")" role="alert">
+                @ViewBag.MensajeProceso
+            </div>
+        }
+    </div>
+}

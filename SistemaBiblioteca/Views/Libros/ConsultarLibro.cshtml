@@ -1,0 +1,69 @@
+@model SistemaBiblioteca.Models.TableViewModels.ListarLibros
+
+@{
+    ViewBag.Title = "Consultar Libro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Detalles del Libro</h2>
+
+<div class="form-horizontal">
+    <div class="form-group">
+        <label class="control-label col-md-2">ID</label>
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.LibroID</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-md-2">Título</label>
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.Titulo</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-md-2">Autor</label>
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.Autor</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-md-2">Año</label>
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.Anio</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-md-2">Género</label>
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.Genero</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-md-2">Fecha Registro</label>
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm:ss")</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="button"
+                   value="Editar"
+                   class="btn btn-warning"
+                   onclick="document.location.href = '@Url.Action("EditarLibro", "Libros", new { id = Model.LibroID })'" />
+            <input type="button"
+                   value="Descargar PDF"
+                   class="btn btn-success"
+                   onclick="document.location.href = '@Url.Action("DescargarPDF", "Libros", new { id = Model.LibroID })'" />
+            <input type="button"
+                   value="Volver a Libros"
+                   class="btn btn-info"
+                   onclick="document.location.href = '@Url.Action("ListarLibros", "Libros")'" />
+        </div>
+    </div>
+</div>

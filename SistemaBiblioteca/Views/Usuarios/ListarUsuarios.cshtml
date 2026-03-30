@@ -1,0 +1,160 @@
+@model List<SistemaBiblioteca.Models.TableViewModels.ListarUsuarios>
+
+@{
+    ViewBag.Title = "Listar Usuarios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Usuarios</h2>
+
+<div class="row">
+    <div class="col-md-12">
+        <input type="button"
+               class="btn btn-success btn-lg"
+               onclick="document.location.href = '@Url.Content("~/Usuarios/AgregarUsuario")'"
+               value="Nuevo Usuario" />
+    </div>
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-12">
+        <form method="get" action="@Url.Action("ListarUsuarios")" class="form-inline">
+            <div class="form-group">
+                <label for="buscar">Buscar:</label>
+                <input type="text" class="form-control ml-2" id="buscar" name="buscar" placeholder="Nombre de usuario" value="@ViewBag.Buscar" />
+                <button type="submit" class="btn btn-primary ml-2">Buscar</button>
+                <a href="@Url.Action("ListarUsuarios")" class="btn btn-secondary ml-2">Limpiar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-12">
+        <p>Total de usuarios: <strong>@ViewBag.TotalRecords</strong> | Página <strong>@ViewBag.PageNumber</strong> de <strong>@ViewBag.TotalPages</strong></p>
+    </div>
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-12">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre de Usuario</th>
+                    <th>Fecha Creación</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var fila in Model)
+                {
+                    <tr>
+                        <td>@fila.UsuarioID</td>
+                        <td>@fila.NombreUsuario</td>
+                        <td>@fila.FechaCreacion.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                        <td>
+                            @if (fila.Activo)
+                            {
+                                <span class="badge badge-success">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-danger">Inactivo</span>
+                            }
+                        </td>
+
+                        <td>
+                            <input type="button"
+                                   value="Consultar"
+                                   class="btn btn-info btn-sm"
+                                   onclick="document.location.href = '@Url.Content("~/Usuarios/ConsultarUsuario/" + fila.UsuarioID)'" />
+
+                            <input type="button"
+                                   value="Editar"
+                                   class="btn btn-warning btn-sm"
+                                   onclick="document.location.href = '@Url.Content("~/Usuarios/EditarUsuario/" + fila.UsuarioID)'" />
+
+                            <input type="button"
+                                   value="Eliminar"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="if(confirm('¿Está seguro de que desea eliminar este usuario?')) { document.location.href = '@Url.Content("~/Usuarios/EliminarUsuario/" + fila.UsuarioID)'; }" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-12">
+        <nav aria-label="Paginación">
+            <ul class="pagination">
+                @if (ViewBag.PageNumber > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("ListarUsuarios", new { pagina = 1, buscar = ViewBag.Buscar })">Primera</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("ListarUsuarios", new { pagina = ViewBag.PageNumber - 1, buscar = ViewBag.Buscar })">Anterior</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">Primera</span>
+                    </li>
+                    <li class="page-item disabled">
+                        <span class="page-link">Anterior</span>
+                    </li>
+                }
+
+                @for (int i = Math.Max(1, ViewBag.PageNumber - 2); i <= Math.Min(ViewBag.TotalPages, ViewBag.PageNumber + 2); i++)
+                {
+                    if (i == ViewBag.PageNumber)
+                    {
+                        <li class="page-item active">
+                            <span class="page-link">@i</span>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="@Url.Action("ListarUsuarios", new { pagina = i, buscar = ViewBag.Buscar })">@i</a>
+                        </li>
+                    }
+                }
+
+                @if (ViewBag.PageNumber < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("ListarUsuarios", new { pagina = ViewBag.PageNumber + 1, buscar = ViewBag.Buscar })">Siguiente</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("ListarUsuarios", new { pagina = ViewBag.TotalPages, buscar = ViewBag.Buscar })">Última</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">Siguiente</span>
+                    </li>
+                    <li class="page-item disabled">
+                        <span class="page-link">Última</span>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+</div>

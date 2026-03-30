@@ -16,6 +16,12 @@ namespace SistemaBiblioteca.Models.TableViewModels
         [Display(Name = "Contraseña")]
         public string Contrasena { get; set; }
 
+        [Required]
+        [Display(Name = "Confirmar Contraseña")]
+        [Compare("Contrasena", ErrorMessage = "Las contraseñas no coinciden")]
+        public string ConfirmarContrasena { get; set; }
+
+        [Display(Name = "Activo")]
         public bool Activo { get; set; }
     }
 }

@@ -1,0 +1,48 @@
+@model SistemaBiblioteca.Models.TableViewModels.CambiarContrasena
+
+@{
+    ViewBag.Title = "Cambiar Contraseña";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Cambiar Contraseña</h2>
+
+@using (Html.BeginForm("CambiarContrasena", "Usuarios", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.HiddenFor(model => model.UsuarioID)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Contrasena, "Nueva Contraseña", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.PasswordFor(model => model.Contrasena, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Contrasena, "", new { @class = "text-danger" })
+                <small class="form-text text-muted">Mínimo 4 caracteres</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ConfirmarContrasena, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.PasswordFor(model => model.ConfirmarContrasena, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ConfirmarContrasena, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Cambiar" class="btn btn-primary" />
+                <input type="button" value="Cancelar" class="btn btn-secondary" onclick="history.back()" />
+            </div>
+        </div>
+
+        @if (ViewBag.ValorMensaje != null)
+        {
+            <div class="alert @(ViewBag.ValorMensaje == 1 ? "alert-success" : "alert-danger")" role="alert">
+                @ViewBag.MensajeProceso
+            </div>
+        }
+    </div>
+}

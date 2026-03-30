@@ -8,6 +8,8 @@ namespace SistemaBiblioteca.Models.TableViewModels
 {
     public class AgregarLibro
     {
+        public int LibroID { get; set; }
+
         [Required]
         [Display(Name = "Título")]
         public string Titulo { get; set; }
@@ -24,7 +26,7 @@ namespace SistemaBiblioteca.Models.TableViewModels
         [Display(Name = "Género")]
         public string Genero { get; set; }
 
-        public string RutaArchivo { get; set; } 
-
+        [Display(Name = "Archivo PDF")]
+        public HttpPostedFileBase ArchivoLibro { get; set; }
     }
 }
