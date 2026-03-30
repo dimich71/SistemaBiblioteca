@@ -1,5 +1,4 @@
-﻿using SistemaBiblioteca.Helpers;
-using SistemaBiblioteca.Models;
+﻿using SistemaBiblioteca.Models;
 using SistemaBiblioteca.Models.TableViewModels;
 using System;
 using System.Collections.Generic;
@@ -14,6 +13,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpGet]
         public ActionResult ListarUsuarios(int? pagina, string buscar)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("Index", "Home");
+
             int pageSize = 10; // Usuarios por página
             int pageNumber = pagina ?? 1;
 
@@ -53,6 +55,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpGet]
         public ActionResult ConsultarUsuario(int id)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("Index", "Home");
+
             try
             {
                 using (CRUDEntities db = new CRUDEntities())
@@ -85,6 +90,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpGet]
         public ActionResult EliminarUsuario(int id)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("Index", "Home");
+
             try
             {
                 using (CRUDEntities db = new CRUDEntities())
@@ -108,12 +116,18 @@ namespace SistemaBiblioteca.Controllers
         [HttpGet]
         public ActionResult AgregarUsuario()
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("Index", "Home");
+
             return View();
         }
 
         [HttpGet]
         public ActionResult EditarUsuario(int id)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("Index", "Home");
+
             try
             {
                 using (CRUDEntities db = new CRUDEntities())
@@ -145,6 +159,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpGet]
         public ActionResult CambiarContrasena(int id)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("Index", "Home");
+
             try
             {
                 using (CRUDEntities db = new CRUDEntities())
@@ -170,6 +187,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpPost]
         public ActionResult CambiarContrasena(CambiarContrasena modelo)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("Index", "Home");
+
             try
             {
                 if (!ModelState.IsValid)
@@ -177,7 +197,6 @@ namespace SistemaBiblioteca.Controllers
                     return View(modelo);
                 }
 
-                // Validar contraseñas coincidan
                 if (modelo.Contrasena != modelo.ConfirmarContrasena)
                 {
                     ViewBag.ValorMensaje = 0;
@@ -185,12 +204,10 @@ namespace SistemaBiblioteca.Controllers
                     return View(modelo);
                 }
 
-                // Validar contraseña
-                string errorMsg = PasswordHelper.GetPasswordErrorMessage(modelo.Contrasena);
-                if (!string.IsNullOrEmpty(errorMsg))
+                if (string.IsNullOrWhiteSpace(modelo.Contrasena) || modelo.Contrasena.Length < 4)
                 {
                     ViewBag.ValorMensaje = 0;
-                    ViewBag.MensajeProceso = errorMsg;
+                    ViewBag.MensajeProceso = "La contraseña debe tener al menos 4 caracteres";
                     return View(modelo);
                 }
 
@@ -204,8 +221,7 @@ namespace SistemaBiblioteca.Controllers
                         return View(modelo);
                     }
 
-                    // Hash la nueva contraseña
-                    usuario.Contrasena = PasswordHelper.HashPassword(modelo.Contrasena);
+                    usuario.Contrasena = modelo.Contrasena;
                     db.SaveChanges();
 
                     ViewBag.ValorMensaje = 1;
@@ -225,6 +241,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpPost]
         public ActionResult EditarUsuario(EditarUsuario usuario)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("Index", "Home");
+
             try
             {
                 if (!ModelState.IsValid)
@@ -232,7 +251,6 @@ namespace SistemaBiblioteca.Controllers
                     return View(usuario);
                 }
 
-                // Validar que la contraseña no esté vacía
                 if (string.IsNullOrWhiteSpace(usuario.Contrasena))
                 {
                     ViewBag.ValorMensaje = 0;
@@ -240,16 +258,13 @@ namespace SistemaBiblioteca.Controllers
                     return View(usuario);
                 }
 
-                // Validar contraseña
-                string errorMsg = PasswordHelper.GetPasswordErrorMessage(usuario.Contrasena);
-                if (!string.IsNullOrEmpty(errorMsg))
+                if (usuario.Contrasena.Length < 4)
                 {
                     ViewBag.ValorMensaje = 0;
-                    ViewBag.MensajeProceso = errorMsg;
+                    ViewBag.MensajeProceso = "La contraseña debe tener al menos 4 caracteres";
                     return View(usuario);
                 }
 
-                // Validar que las contraseñas coincidan
                 if (usuario.Contrasena != usuario.ConfirmarContrasena)
                 {
                     ViewBag.ValorMensaje = 0;
@@ -269,7 +284,7 @@ namespace SistemaBiblioteca.Controllers
                     }
 
                     usuarioExistente.NombreUsuario = usuario.NombreUsuario;
-                    usuarioExistente.Contrasena = PasswordHelper.HashPassword(usuario.Contrasena);
+                    usuarioExistente.Contrasena = usuario.Contrasena;
                     usuarioExistente.Activo = usuario.Activo;
 
                     db.SaveChanges();
@@ -291,6 +306,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpPost]
         public ActionResult AgregarUsuario(AgregarUsuario usuario)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("Index", "Home");
+
             try
             {
                 if (!ModelState.IsValid)
@@ -298,16 +316,13 @@ namespace SistemaBiblioteca.Controllers
                     return View(usuario);
                 }
 
-                // Validar contraseña
-                string errorMsg = PasswordHelper.GetPasswordErrorMessage(usuario.Contrasena);
-                if (!string.IsNullOrEmpty(errorMsg))
+                if (string.IsNullOrWhiteSpace(usuario.Contrasena) || usuario.Contrasena.Length < 4)
                 {
                     ViewBag.ValorMensaje = 0;
-                    ViewBag.MensajeProceso = errorMsg;
+                    ViewBag.MensajeProceso = "La contraseña debe tener al menos 4 caracteres";
                     return View(usuario);
                 }
 
-                // Validar que las contraseñas coincidan
                 if (usuario.Contrasena != usuario.ConfirmarContrasena)
                 {
                     ViewBag.ValorMensaje = 0;
@@ -317,7 +332,6 @@ namespace SistemaBiblioteca.Controllers
 
                 using (CRUDEntities db = new CRUDEntities())
                 {
-                    // Verificar si el usuario ya existe
                     var usuarioExistente = db.Usuarios.FirstOrDefault(u => u.NombreUsuario == usuario.NombreUsuario);
                     if (usuarioExistente != null)
                     {
@@ -328,7 +342,7 @@ namespace SistemaBiblioteca.Controllers
 
                     Usuarios nuevoUsuario = new Usuarios();
                     nuevoUsuario.NombreUsuario = usuario.NombreUsuario;
-                    nuevoUsuario.Contrasena = PasswordHelper.HashPassword(usuario.Contrasena);
+                    nuevoUsuario.Contrasena = usuario.Contrasena;
                     nuevoUsuario.Activo = usuario.Activo;
                     nuevoUsuario.FechaCreacion = DateTime.Now;
 

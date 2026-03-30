@@ -7,6 +7,10 @@
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
 </head>
+@{
+    var usuarioAutenticado = Session["NombreUsuario"] != null;
+    var esAdmin = Session["NombreUsuario"]?.ToString() == "admin";
+}
 <body>
     <nav class="navbar navbar-expand-sm navbar-dark bg-primary">
         <div class="container">
@@ -17,12 +21,18 @@
             </button>
             <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Libros", "ListarLibros", "Libros", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Usuarios", "ListarUsuarios", "Usuarios", new { area = "" }, new { @class = "nav-link" })</li>
+                    @if (usuarioAutenticado)
+                    {
+                        <li>@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                        <li>@Html.ActionLink("Libros", "ListarLibros", "Libros", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                    @if (esAdmin)
+                    {
+                        <li>@Html.ActionLink("Usuarios", "ListarUsuarios", "Usuarios", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
                 </ul>
                 <ul class="navbar-nav">
-                    @if (Session["NombreUsuario"] != null)
+                    @if (usuarioAutenticado)
                     {
                         <li class="nav-item">
                             <span class="navbar-text text-white mr-3">Bienvenido, @Session["NombreUsuario"]</span>

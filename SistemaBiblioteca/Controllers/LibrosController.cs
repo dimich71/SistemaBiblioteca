@@ -17,6 +17,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpGet]
         public ActionResult ListarLibros(int? pagina)
         {
+            if (Session["NombreUsuario"] == null)
+                return RedirectToAction("Index", "Home");
+
             int pageSize = 10; // Libros por página
             int pageNumber = pagina ?? 1;
 
@@ -49,6 +52,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpGet]
         public ActionResult ConsultarLibro(int id)
         {
+            if (Session["NombreUsuario"] == null)
+                return RedirectToAction("Index", "Home");
+
             try
             {
                 using (CRUDEntities db = new CRUDEntities())
@@ -83,6 +89,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpGet]
         public ActionResult EliminarLibro(int id)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("ListarLibros");
+
             try
             {
                 using (CRUDEntities db = new CRUDEntities())
@@ -106,12 +115,18 @@ namespace SistemaBiblioteca.Controllers
         [HttpGet]
         public ActionResult AgregarLibro()
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("ListarLibros");
+
             return View();
         }
 
         [HttpGet]
         public ActionResult EditarLibro(int id)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("ListarLibros");
+
             try
             {
                 using (CRUDEntities db = new CRUDEntities())
@@ -146,6 +161,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpPost]
         public ActionResult EditarLibro(AgregarLibro lib)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("ListarLibros");
+
             try
             {
                 if (!ModelState.IsValid)
@@ -203,6 +221,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpPost]
         public ActionResult AgregarLibro(AgregarLibro lib)
         {
+            if (Session["NombreUsuario"]?.ToString() != "admin")
+                return RedirectToAction("ListarLibros");
+
             try
             {
                 if (!ModelState.IsValid)
@@ -263,6 +284,9 @@ namespace SistemaBiblioteca.Controllers
         [HttpGet]
         public ActionResult DescargarPDF(int id)
         {
+            if (Session["NombreUsuario"] == null)
+                return RedirectToAction("Index", "Home");
+
             try
             {
                 using (CRUDEntities db = new CRUDEntities())

@@ -52,10 +52,13 @@
 
     <div class="form-group">
         <div class="col-md-offset-2 col-md-10">
-            <input type="button"
-                   value="Editar"
-                   class="btn btn-warning"
-                   onclick="document.location.href = '@Url.Action("EditarLibro", "Libros", new { id = Model.LibroID })'" />
+             @if (Session["NombreUsuario"]?.ToString() == "admin")
+             {
+              <input type="button"
+                  value="Editar"
+                  class="btn btn-warning"
+                  onclick="document.location.href = '@Url.Action("EditarLibro", "Libros", new { id = Model.LibroID })'" />
+             }
             <input type="button"
                    value="Descargar PDF"
                    class="btn btn-success"
